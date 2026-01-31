@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine ❤️</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #ffe6e6;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        img {
+            width: 300px;
+            border-radius: 10px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            border: none;
+        }
+
+        #yesBtn {
+            background-color: #ff4d4d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Will you be my Valentine? ❤️</h1>
+
+    <img src="{{ url_for('static', filename='static.gif') }}" alt="Valentine GIF">
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes</button>
+        <button id="noBtn" onclick="growYes()">No</button>
+    </div>
+
+    <h2 id="response"></h2>
+
+    <script>
+        let yesSize = 18;
+        let textIndex = 0;
+
+        const texts = [
+            "Please? 🥺",
+            "Pretty please?",
+            "Don't break my heart 💔",
+            "I'll get you chocolate 🍫",
+            "Last chance 😢",
+            "You know you want to 😏"
+        ];
+
+        function growYes() {
+            const yesBtn = document.getElementById("yesBtn");
+            const noBtn = document.getElementById("noBtn");
+
+            yesSize += 6;
+            yesBtn.style.fontSize = yesSize + "px";
+            yesBtn.style.padding = (yesSize / 2) + "px";
+
+            if (textIndex < texts.length) {
+                yesBtn.innerText = texts[textIndex];
+                textIndex++;
+            }
+
+            // Move No button randomly
+            noBtn.style.position = "absolute";
+            noBtn.style.left = Math.random() * window.innerWidth + "px";
+            noBtn.style.top = Math.random() * window.innerHeight + "px";
+        }
+
+        function sayYes() {
+            document.getElementById("response").innerText =
+                "Yay!!! ❤️ I knew you'd say yes!";
+        }
+    </script>
+
+</body>
+</html>
